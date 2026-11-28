@@ -2,11 +2,17 @@
 const fs = require('fs'), path = require('path');
 const base = path.resolve(__dirname, '..');
 // El juego puede estar junto a movil/ (raíz del repositorio) o dentro de una carpeta «game/».
-const root = fs.existsSync(path.join(base, 'juego.html')) ? base
-           : fs.existsSync(path.join(base, 'game', 'juego.html')) ? path.join(base, 'game')
-           : (() => { throw new Error('No encuentro juego.html ni en la raíz ni en game/'); })();
+// Acepta juego.html o index.html (por si lo renombras para GitHub Pages).
+const GAME_FILES = ['juego.html', 'index.html'];
+const find = dir => GAME_FILES.find(f => fs.existsSync(path.join(dir, f)));
+const root = find(base) ? base
+           : find(path.join(base, 'game')) ? path.join(base, 'game')
+           : (() => { throw new Error('No encuentro juego.html ni index.html en la raíz ni en game/'); })();
+const gameFile = find(root);
 const out = path.join(__dirname, 'www');
-const SKIP = new Set(['movil', '.github', '.git', 'node_modules', 'www', 'Start.bat', 'README.md', 'LICENSE', '.gitignore', 'plantilla personajes.txt']);
+// Lo que no hace falta en el móvil (incluye los archivos de la versión de PC / Electron, y dist con el .exe).
+const SKIP = new Set(['movil', '.github', '.git', 'node_modules', 'www', 'dist', 'Start.bat', 'README.md', 'LICENSE', '.gitignore', 'plantilla personajes.txt',
+                      'main.js', 'preload.js', 'package.json', 'package-lock.json', 'crear-exe.bat', 'probar-juego.bat']);
 const SKIP_EXT = new Set(['.zip', '.7z', '.rar', '.bak', '.db']);
 
 fs.rmSync(out, { recursive: true, force: true });
@@ -24,7 +30,7 @@ fs.mkdirSync(out, { recursive: true });
 fs.copyFileSync(path.join(__dirname, 'mobile.css'), path.join(out, 'mobile.css'));
 fs.copyFileSync(path.join(__dirname, 'mobile.js'), path.join(out, 'mobile.js'));
 
-let html = fs.readFileSync(path.join(root, 'juego.html'), 'utf8');
+let html = fs.readFileSync(path.join(root, gameFile), 'utf8');
 html = html.replace(/<meta name="viewport"[^>]*>/i,
   '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />');
 html = html.replace('</head>', '  <link rel="stylesheet" href="mobile.css">\n</head>');
