@@ -1,0 +1,57 @@
+/* mobile.css — adaptación para móvil (solo se carga en la versión .apk) */
+:root{ --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px); --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px); }
+html,body{ overscroll-behavior:none; -webkit-text-size-adjust:100%; }
+body{ -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  padding-top:var(--sat); padding-bottom:var(--sab); padding-left:var(--sal); padding-right:var(--sar); }
+/* Que no se seleccione texto al tocar, salvo en campos y registro */
+body{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+input,textarea,.log,#log{ -webkit-user-select:text; user-select:text; }
+img{ -webkit-user-drag:none; }
+
+/* Zonas táctiles de al menos 44px */
+button,.class-btn,.menu-btn,.move-btn,.swap-btn{ min-height:44px; }
+.class-btn,.menu-btn{ touch-action:manipulation; }
+input[type=text],input[type=search],select,textarea{ font-size:16px !important; }   /* evita el zoom automático */
+
+/* En móvil no hay «pasar el ratón»: la previsualización de daño sale al tocar */
+@media (hover:none){ .dmg-tip{ max-width:min(260px,70vw); } }
+
+/* Menús y pantallas a pantalla completa con scroll suave */
+#main-menu,#mp-screen,#co-screen{ -webkit-overflow-scrolling:touch; }
+.menu-card{ max-width:100%; }
+footer.small,.game-header > div:first-child .small,.game-header .small[style*="border-radius:999px"]{ display:none; }
+
+/* ---------- VERTICAL ---------- */
+@media (orientation:portrait){
+  .container{ padding-left:8px !important; padding-right:8px !important; }
+  .game-header h1{ font-size:18px; margin:0; }
+  .game-header{ gap:6px; margin-bottom:6px; }
+  .game-header .class-btn{ padding:8px 10px; font-size:13px; min-height:40px; }
+  .battle-controls{ grid-template-columns:1fr !important; }
+  .battle-controls .log,#log{ max-height:200px; }
+  .moves-area .move-btn{ padding:12px 12px; }
+}
+
+/* ---------- HORIZONTAL (la mejor para combatir) ---------- */
+@media (orientation:landscape) and (max-height:520px){
+  #game-root.container{ max-width:none; padding:4px 8px; }
+  #game-root:not([style*="display:none"]):not([style*="display: none"]){
+    display:grid !important; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:8px 10px; align-items:start; }
+  #game-root > .game-header{ grid-column:1 / -1; margin:0; padding:4px 0; }
+  #game-root > .game-header h1,#game-root > .game-header > div:first-child{ display:none; }
+  #game-root > .game-header > div:last-child{ width:100%; justify-content:flex-start !important; }
+  #game-root > .game-header .class-btn{ padding:4px 10px; min-height:34px; font-size:12px; }
+  #game-root > #banned-banner{ grid-column:1 / -1; }
+  #game-root > .selector-row{ grid-column:1; }
+  #game-root > .battle-arena{ grid-column:1; margin:0; zoom:.68; }
+  body.in-battle #game-root > .selector-row{ zoom:.55; margin:0; }
+  #game-root > .battle-controls{ grid-column:2; grid-row:2 / span 3; margin:0 !important; grid-template-columns:1fr !important;
+    max-height:calc(100dvh - 60px); overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  #game-root > footer{ display:none; }
+  .battle-controls .log,#log{ max-height:90px; }
+  .moves-area{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .moves-area > *:not(.move-btn){ grid-column:1 / -1; }
+  .moves-area .move-btn{ padding:8px 10px; font-size:12px; }
+  .moves-area .move-btn .small,.moves-area .move-btn p{ display:none; }
+  .menu-layout{ flex-direction:row; gap:10px; }
+}

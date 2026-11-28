@@ -1,0 +1,12 @@
+{
+  "name": "papu-no-filosophy-movil",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "www": "node build-www.js" },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": { "@capacitor/cli": "^6.1.2" }
+}
