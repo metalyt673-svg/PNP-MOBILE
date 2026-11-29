@@ -13,6 +13,9 @@
   // Botón «atrás» de Android: cierra ventanas, vuelve al menú y, desde el menú, sale de la app.
   function onBack() {
     const visible = el => el && el.offsetParent !== null && getComputedStyle(el).display !== 'none';
+    // Ventana de «Código de canje» del perfil (perfil.js): se cierra con «atrás» en vez de salir de la app
+    const codeModal = document.getElementById('pf-code-modal');
+    if (codeModal) { codeModal.remove(); return; }
     const modals = ['modal', 'settings-modal', 'mp-result'];
     for (const id of modals) { const m = document.getElementById(id); if (visible(m)) { m.style.display = 'none'; return; } }
     const back = ['mp-back', 'co-back', 'home-back'].map(id => document.getElementById(id)).find(visible);
